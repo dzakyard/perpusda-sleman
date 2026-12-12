@@ -31,5 +31,8 @@ Route::middleware('auth')->group(function () {
     // Route untuk menampilkan halaman tentang kami
     Route::get('/tentang-kami', [BerandaController::class, 'tentangKami'])->name('tentang-kami');
 
+    // Route untuk download cover
+    Route::get('/buku/{buku}/download', [BukuController::class, 'download'])->name('buku.download');
+
     Route::post('/logout', [AuthController::class, 'destroy'])->name('logout');
 });

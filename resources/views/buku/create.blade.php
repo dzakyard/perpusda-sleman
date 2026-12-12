@@ -129,9 +129,14 @@
                     <div class="space-y-2">
                         <label for="gambar_cover" class="block text-sm font-medium text-slate-700">Gambar Cover <span
                                 aria-hidden="true" class="text-red-600">*</span></label>
-                        <input type="file" name="gambar_cover" value="" id="gambar_cover"
+                        <input type="file" name="gambar_cover" value="" id="gambar_cover" required
                             class="file:bg-sky-600 file:text-white file:p-2 file:rounded-lg min-h-12 w-full border bg-white px-3.5 py-3 file:font-bold leading-6 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('gambar_cover') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
-
+                        <p id="gambar-cover-help" class="text-xs text-slate-500">Format: JPG, JPEG, PNG, atau WebP
+                            (maks. 2 MB).</p>
+                        @error('gambar_cover')
+                            <p id="gambar-cover-error" role="alert" class="text-sm text-red-600">{{ $message }}
+                            </p>
+                        @enderror
                         <div
                             class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-end">
                             <a href="{{ route('buku') }}"

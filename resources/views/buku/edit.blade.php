@@ -126,7 +126,7 @@
                             @error('genre_id') aria-invalid="true" @enderror
                             class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-base leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('genre_id') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
                             @foreach ($genreList as $genre)
-                                <option value="{{ $genre->id }}" @selected(old('genre_id', $buku->genre_id) == $genre->id)">
+                                <option value="{{ $genre->id }}" @selected(old('genre_id', $buku->genre_id) == $genre->id)>
                                     {{ $genre->name }}</option>
                             @endforeach
                         </select>
@@ -138,21 +138,31 @@
 
                     <div class="space-y-2">
                         <label for="gambar_cover" class="block text-sm font-medium text-slate-700">Gambar Cover <span
-                                aria-hidden="true" class="text-red-600">*</span></label>
-                        <input type="file" name="gambar_cover" value=""
-                            class="file:bg-sky-600 file:text-white file:p-2 file:rounded-lg min-h-12 w-full border bg-white px-3.5 py-3 file:font-bold leading-6 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('gambar_cover') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+                                aria-hidden="true" class="text-slate-600">(Opsional)</span></label>
 
-                        <div
-                            class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-end">
-                            <a href="{{ route('buku') }}"
-                                class="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                                Batal
-                            </a>
-                            <button type="submit"
-                                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:bg-sky-800">
-                                Simpan Buku
-                            </button>
-                        </div>
+                        @if ($buku->gambar_cover && \Illuminate\Support\Facades\Storage::disk('public')->exists($buku->gambar_cover))
+                            <div class="mb-2">
+                                <p>
+                                    Gambar cover saat ini:
+                                </p>
+                                <img src="{{ asset('storage/' . $buku->gambar_cover) }}"
+                                    alt="cover {{ $buku->gambar_cover }}" class="h-40 w-30 object-cover">
+                            </div>
+                        @else
+                            <p>
+                                Belum memiliki cover
+                            </p>
+                        @endif
+
+                        <input type="file" id="gambar_cover" name="gambar_cover"
+                            accept="image/jpeg,image/png,image/webp"
+                            class="rounded-lg file:bg-sky-600 file:text-white file:p-2 file:rounded-lg min-h-12 w-full border bg-white px-3.5 py-3 file:font-bold leading-6 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('gambar_cover') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+                        <p id="gambar-cover-help" class="text-xs text-slate-500">Format: JPG, JPEG, PNG, atau WebP
+                            (maks. 2 MB).</p>
+                        @error('gambar_cover')
+                            <p id="gambar-cover-error" role="alert" class="text-sm text-red-600">{{ $message }}
+                            </p>
+                        @enderror
                     </div>
 
                     <div

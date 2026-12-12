@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Genre;
-use App\Models\Buku;
 use Illuminate\Database\Seeder;
 
 class BukuSeeder extends Seeder
