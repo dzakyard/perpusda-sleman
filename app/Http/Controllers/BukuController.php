@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
+use App\Models\Genre;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -22,7 +23,9 @@ class BukuController extends Controller
 
     public function create()
     {
-        return view('buku.create');
+        return view('buku.create', [
+            'genreList' => Genre::get(),
+        ]);
     }
 
     public function store(Request $request)
@@ -31,6 +34,8 @@ class BukuController extends Controller
             'judul' => ['required', 'max:255'],
             'deskripsi' => ['required', 'max:255'],
             'harga' => ['required', 'max:255'],
+            'gambar_cover' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
+            'genre_id' => ['required', 'exists:genres,id'],
         ]);
 
         Buku::create($data);
@@ -44,6 +49,8 @@ class BukuController extends Controller
             'judul' => ['required', 'max:255'],
             'deskripsi' => ['required', 'max:255'],
             'harga' => ['required', 'max:255'],
+            'gambar_cover' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
+            'genre_id' => ['required', 'exists:genres,id'],
         ]);
 
         $buku->update($data);
@@ -55,6 +62,7 @@ class BukuController extends Controller
     {
         return view('buku.edit', [
             'buku' => $buku,
+            'genreList' => Genre::get(),
         ]);
     }
 
@@ -66,6 +74,7 @@ class BukuController extends Controller
     public function destory(Buku $buku)
     {
         $buku->delete();
+
         return redirect()->route('buku');
     }
 }

@@ -30,8 +30,8 @@
                 <div class="flex items-start gap-4">
                     <div
                         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-100 bg-sky-50 text-sky-700">
-                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"
-                            viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+                            aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                         </svg>
@@ -54,7 +54,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('buku.store') }}" method="POST" class="space-y-6"
+                <form action="{{ route('buku.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6"
                     aria-labelledby="create-buku-form-heading">
                     @csrf
 
@@ -78,8 +78,8 @@
                         <label for="harga" class="block text-sm font-medium text-slate-700">
                             Harga Buku <span aria-hidden="true" class="text-red-600">*</span>
                         </label>
-                        <input type="number" id="harga" name="harga" value="{{ old('harga') }}"
-                            min="0" step="1" placeholder="Contoh: 85000" required enterkeyhint="next"
+                        <input type="number" id="harga" name="harga" value="{{ old('harga') }}" min="0"
+                            step="1" placeholder="Contoh: 85000" required enterkeyhint="next"
                             aria-describedby="harga-help @error('harga') harga-error @enderror"
                             @error('harga') aria-invalid="true" @enderror
                             class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('harga') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
@@ -106,16 +106,43 @@
                         @enderror
                     </div>
 
-                    <div
-                        class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-end">
-                        <a href="{{ route('buku') }}"
-                            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                            Batal
-                        </a>
-                        <button type="submit"
-                            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:bg-sky-800">
-                            Simpan Buku
-                        </button>
+                    <div class="space-y-2">
+                        <label for="genre_id" class="block text-sm font-medium text-slate-700">
+                            Genre Buku <span aria-hidden="true" class="text-red-600">*</span>
+                        </label>
+                        <select id="genre_id" name="genre_id" rows="4" enterkeyhint="done"
+                            aria-describedby="genre-help @error('genre_id') genre-error @enderror"
+                            @error('genre_id') aria-invalid="true" @enderror
+                            class="min-h-12 w-full rounded-lg border bg-white px-3.5 py-3 text-base leading-6 text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('genre_id') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+
+                            @foreach ($genreList as $genre)
+                                <option value="{{ $genre->id }}" @selected(old('genre_id') == $genre->id)>
+                                    {{ $genre->name }}</option>
+                            @endforeach
+                        </select>
+                        <p id="genre-help" class="text-xs text-slate-500">Masukkan genre buku.</p>
+                        @error('genre_id')
+                            <p id="genre-error" role="alert" class="text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="gambar_cover" class="block text-sm font-medium text-slate-700">Gambar Cover <span
+                                aria-hidden="true" class="text-red-600">*</span></label>
+                        <input type="file" name="gambar_cover" value="" id="gambar_cover"
+                            class="file:bg-sky-600 file:text-white file:p-2 file:rounded-lg min-h-12 w-full border bg-white px-3.5 py-3 file:font-bold leading-6 outline-none transition placeholder:text-slate-400 focus:ring-4 focus:ring-sky-500/10 sm:text-sm {{ $errors->has('gambar_cover') ? 'border-red-500 focus:border-red-600' : 'border-slate-300 hover:border-slate-400 focus:border-sky-500' }}">
+
+                        <div
+                            class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-end">
+                            <a href="{{ route('buku') }}"
+                                class="inline-flex min-h-12 items-center justify-center rounded-lg border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                                Batal
+                            </a>
+                            <button type="submit"
+                                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 active:bg-sky-800">
+                                Simpan Buku
+                            </button>
+                        </div>
                     </div>
                 </form>
             </section>
